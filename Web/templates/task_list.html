@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+    
+        h1 {
+            color: #333;
+        }
+    
+        .container {
+            width: 50%;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    
+        .task-card {
+            background: #e3f2fd;
+            border-left: 5px solid #007BFF;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            text-align: left;
+        }
+    
+        .task-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+    
+        .task-date {
+            font-size: 16px;
+            color: #555;
+            margin-top: 5px;
+        }
+        .task-descript{
+            font-size: 16px;
+            color: #555;
+            margin-top: 5px;
+        }
+        a {
+            text-decoration: none;
+            color: #007BFF;
+            font-size: 18px;
+            margin: 10px;
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            background: #e3f2fd;
+            transition: all 0.3s ease;
+        }
+    
+        a:hover {
+            background: #007BFF;
+            color: #fff;
+        }
+    
+        .pagination {
+            margin-top: 20px;
+        }
+    
+        .pagination a {
+            padding: 8px 12px;
+            margin: 0 5px;
+            border: 1px solid #007BFF;
+            border-radius: 5px;
+            color: #007BFF;
+            transition: 0.3s;
+        }
+    
+        .pagination a:hover {
+            background: #007BFF;
+            color: white;
+        }
+    </style>
+    >
+</head>
+<body>
+    <h1>{{ user.username }}: {{ title }}</h1>
+    <form method="GET" action="{% url 'task_list' %}">
+        <input type="text" name="search_query" value="{{ request.GET.search_query }}" placeholder="🔍 Поиск задач...">
+        <button type="submit">Искать</button>
+    </form>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+    <div class="container">
+        {% if tasks %}
+        <div class="container">
+            {% for task in tasks %}
+                <div class="task-card">
+                    <div class="task-title">{{ task.title }}</div>
+                    <div class="task-descript">{{ task.descript }}</div>
+                    <div class="task-date">Дата: {{ task.date }}</div>
+                    <div class="task-date">До: {{ task.until }}</div>
+                    <a href="{% url 'edit_task' task.id %}">Редактировать</a>
+                    <a href="{% url 'delete_task' task.id %}">Удалить</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>🔎 Напоминания по вашему запросу не найдены.</p>
+    {% endif %}
+
+    <div class="pagination">
+        {% if page.has_previous %}
+            <a href="?page={{ page.previous_page_number }}">&laquo; Назад</a>
+        {% endif %}
+
+        Страница {{ page.number }} из {{ page.paginator.num_pages }}
+
+        {% if page.has_next %}
+            <a href="?page={{ page.next_page_number }}">Вперёд &raquo;</a>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            width: 500px;
+            height: auto;
+            background-color: rgb(237,100, 100);
+            border-radius: 10px;
+            margin: 100px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+        }
+        input{
+            width: 350px;
+            height: 60px;
+            border-radius: 10px;
+            border: none;
+            font-size: 26px;
+            outline: none;
+        }
+        h2{
+            text-align: center;
+        }
+        button{
+            width: 350px;
+            height: 70px;
+            background-color: pink;
+            border-radius: 10px;
+            border: none;
+        }
+        a{
+            font-size: 25px;
+        }
+        .error-text {
+            color: white;
+            background-color: blue;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+            width: 80%;
+            margin: 5px auto;
+        }
+    </style>
+</head>
+<body>
+    <h2>Вход</h2>
+    <form action="{% url 'auth' %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% for error in errors %}
+        <p class="error-text">{{ error }}</p>
+        {% endfor %}
+        <button type="submit">Войти</button>
+        <h1>Dont have an account?</h1>
+        <a href="{%url 'home'%}">вернуться на изначальную страницу</a>
+        <a href="{% url 'reg' %}">Register</a>
+    </form>
+</body>
+</html
